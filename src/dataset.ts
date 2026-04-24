@@ -9,13 +9,13 @@ import { spawnSync } from "child_process";
 import { pipeline } from "stream/promises";
 import { parsePgn } from "chessops/pgn";
 
-export function getPGNEndpoints() {
+function getPGNEndpoints() {
     return readFileSync("./resources/urls.txt", "utf-8")
         .split("\n")
         .reverse();
 }
 
-export async function* getPGNGames(path: string) {
+async function* getPGNGames(path: string) {
     const rl = createInterface({
         input: createReadStream(path),
         terminal: false
@@ -49,9 +49,7 @@ export async function* getPGNGames(path: string) {
 }
 
 export async function* getDatasetGames() {
-    const urls = getPGNEndpoints();
-
-    for (const url of urls) {
+    for (const url of getPGNEndpoints()) {
         console.log(`getting dataset games from url: ${url}`);
 
         console.log("fetching...");

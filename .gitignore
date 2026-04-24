@@ -3,3 +3,5 @@ node_modules
 dist
 resources/*.pgn.zst
 resources/*.pgn
+*.csv
+*.py

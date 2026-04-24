@@ -7,10 +7,14 @@ import { pieceLabel } from "wintrchess/coach";
 
 import { getBrilliantMoves, getClassifiableMoves } from "./utils";
 import { getDatasetGames } from "./dataset";
+import { brilliancyScore } from "./brilliancy";
 
 async function main() {
     const prog = createWriteStream("./progress.txt");
-    const brilliantFile = createWriteStream("./brilliants.txt");
+    const brilliantFile = createWriteStream("./brilliants.csv");
+
+    // Write CSV columns to top of brilliant file
+    brilliantFile.write("fen,san,pieces,score\n");
 
     const stats = {
         totalGames: 0,
@@ -33,29 +37,11 @@ async function main() {
 
         const classifiable = getClassifiableMoves(mainline);
         stats.evaluatedMoves += classifiable.length;
+        if (classifiable.length > 0) stats.evaluatedGames++;
 
         const brilliants = getBrilliantMoves(classifiable);
         stats.brilliantMoves += brilliants.length;
         if (brilliants.length > 0) stats.brilliantGames++;
-
-        // get statistics about distribution of classifiable & brilliant
-        const classifiablePct = round(
-            (classifiable.length / mainline.length) * 100, 2
-        );
-
-        const brilliantPct = round(
-            (brilliants.length / mainline.length) * 100, 2
-        );
-
-        if (classifiable.length > 0) {
-            prog.write(
-                `in game ${stats.totalGames}: `
-                + `${classifiablePct}% (${classifiable.length}) evaluated,`
-                + ` ${brilliantPct}% (${brilliants.length}) brilliant\n`
-            );
-
-            stats.evaluatedGames++;
-        }
 
         // put each brilliant to the output file
         for (const brilliant of brilliants) {
@@ -64,12 +50,12 @@ async function main() {
             const hangingLabels = brilliant.hangingPieces
                 .map(piece => pieceLabel(piece));
 
-            brilliantFile.write(
-                `${makeFen(beforePos.toSetup())} - `
-                + `${makeSan(beforePos, brilliant)} `
-                + `(${brilliant.hangingPieces.length} hanging pieces: `
-                + `${hangingLabels.join(", ")})\n`
-            );
+            brilliantFile.write([
+                makeFen(beforePos.toSetup()),
+                makeSan(beforePos, brilliant),
+                hangingLabels.join("#"),
+                brilliancyScore(brilliant)
+            ].join(",") + "\n");
         }
     }
 

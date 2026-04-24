@@ -12,14 +12,14 @@ importers:
         specifier: ^0.15.0
         version: 0.15.0
       es-toolkit:
-        specifier: ^1.45.1
-        version: 1.45.1
+        specifier: ^1.46.0
+        version: 1.46.0
       simple-zstd:
         specifier: ^2.1.0
         version: 2.1.0
       wintrchess:
-        specifier: ^1.2.4
-        version: 1.2.4(openai@6.34.0(zod@4.3.6))
+        specifier: ^1.2.11
+        version: 1.2.11(openai@6.34.0(zod@4.3.6))
     devDependencies:
       '@types/node':
         specifier: ^25.6.0
@@ -92,8 +92,8 @@ packages:
     resolution: {integrity: sha512-WkrWp9GR4KXfKGYzOLmTuGVi1UWFfws377n9cc55/tb6DuqyF6pcQ5AbiHEshaDpY9v6oaSr2XCDidGmMwdzIA==}
     engines: {node: '>=8'}
 
-  es-toolkit@1.45.1:
-    resolution: {integrity: sha512-/jhoOj/Fx+A+IIyDNOvO3TItGmlMKhtX8ISAHKE90c4b/k1tqaqEZ+uUqfpU8DMnW5cgNJv606zS55jGvza0Xw==}
+  es-toolkit@1.46.0:
+    resolution: {integrity: sha512-IToJ6ct9OLl5zz6WsC/1vZEwfSZ7Myil+ygl5Tf30Xjn9AEkzNB4kqp2G7VUJKF1DtTx/ra5M5KLlXvzOg51BA==}
 
   fast-glob@3.3.3:
     resolution: {integrity: sha512-7MptL8U0cqcFdzIzwOTHoilX9x5BrNqye7Z/LuC7kCMRio1EMSyqRK3BEAUD7sXRq4iT4AzTVuZdhgQ2TCvYLg==}
@@ -236,8 +236,8 @@ packages:
   undici-types@7.19.2:
     resolution: {integrity: sha512-qYVnV5OEm2AW8cJMCpdV20CDyaN3g0AjDlOGf1OW4iaDEx8MwdtChUp4zu4H0VP3nDRF/8RKWH+IPp9uW0YGZg==}
 
-  wintrchess@1.2.4:
-    resolution: {integrity: sha512-kJB18r8yQ5nkb/BsClrXMReCgiY9Rn3UGPyVYjfzhC2nmqiR8x42c0PkGEVPASQSylZQZ+kLWFNLXsJjgRPMuw==}
+  wintrchess@1.2.11:
+    resolution: {integrity: sha512-edpGvQ5V3il98Ke32KBaSYbG05jC9YKHV7D1rwsRwaFgdlOuSR5Ut0WGsN5MpXsyzEcloVFk5SQi4JxyDBpIIw==}
     peerDependencies:
       openai: ^6.17.0
 
@@ -307,7 +307,7 @@ snapshots:
     dependencies:
       path-type: 4.0.0
 
-  es-toolkit@1.45.1: {}
+  es-toolkit@1.46.0: {}
 
   fast-glob@3.3.3:
     dependencies:
@@ -434,7 +434,7 @@ snapshots:
 
   undici-types@7.19.2: {}
 
-  wintrchess@1.2.4(openai@6.34.0(zod@4.3.6)):
+  wintrchess@1.2.11(openai@6.34.0(zod@4.3.6)):
     dependencies:
       '@openrouter/sdk': 0.9.11
       chessops: 0.15.0

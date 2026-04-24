@@ -7,9 +7,9 @@
 	},
 	"dependencies": {
 		"chessops": "^0.15.0",
-		"es-toolkit": "^1.45.1",
+		"es-toolkit": "^1.46.0",
 		"simple-zstd": "^2.1.0",
-		"wintrchess": "^1.2.4"
+		"wintrchess": "^1.2.11"
 	},
 	"devDependencies": {
 		"@types/node": "^25.6.0",
