@@ -1,18 +1,17 @@
 import { SquareSet } from "chessops";
+import { round, sumBy } from "es-toolkit";
 import {
     evaluateExchange,
-    getAttackerMoves,
     PIECE_VALUES,
     squareSetOf,
     withMove
 } from "wintrchess/utils";
-import { sumBy } from "es-toolkit";
 
 import { ClassifiedMove } from "./types";
 
 export function brilliancyScore(move: ClassifiedMove) {
     return sumBy(move.hangingPieces, piece => {
-        const attackerMoves = getAttackerMoves(move.position, piece.square);
+        const attackerMoves = piece.exchange.initialAttackerMoves;
 
         // pieces that can take with an actual material gain
         const threatenerMoves = attackerMoves.filter(attacker => {
@@ -24,12 +23,16 @@ export function brilliancyScore(move: ClassifiedMove) {
             }).evaluation > 0;
         });
 
-        const checkMultiplier = threatenerMoves.some(threat => (
-            withMove(move.position, threat).isCheck()
-        )) ? 1.5 : 1;
+        const rawScore = sumBy(threatenerMoves, attack => {
+            const attackerValue = PIECE_VALUES[attack.piece.role];
+            const normalisedAttackerValue = isFinite(attackerValue)
+                ? attackerValue : 2;
 
-        return PIECE_VALUES[piece.role]
-            * threatenerMoves.length
-            * checkMultiplier;
+            return PIECE_VALUES[piece.role]
+                * (withMove(move.position, attack).isCheck() ? 1.5 : 1)
+                * (1 + (10 - normalisedAttackerValue) / 30)
+        });
+
+        return round(rawScore, 2);
     });
 }
