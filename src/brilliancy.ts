@@ -1,7 +1,7 @@
 import { SquareSet } from "chessops";
 import { round, sumBy } from "es-toolkit";
 import {
-    evaluateExchange,
+    isHanging,
     PIECE_VALUES,
     squareSetOf,
     withMove
@@ -14,14 +14,14 @@ export function brilliancyScore(move: ClassifiedMove) {
         const attackerMoves = piece.exchange.initialAttackerMoves;
 
         // pieces that can take with an actual material gain
-        const threatenerMoves = attackerMoves.filter(attacker => {
-            return evaluateExchange(move.position, piece.square, {
+        const threatenerMoves = attackerMoves.filter(attacker => (
+            isHanging(move.position, piece.square, {
                 move: move,
                 excludedCapturers: depth => depth == 0
                     ? SquareSet.full().xor(squareSetOf(attacker.from))
                     : SquareSet.empty()
-            }).evaluation > 0;
-        });
+            })
+        ));
 
         const rawScore = sumBy(threatenerMoves, attack => {
             const attackerValue = PIECE_VALUES[attack.piece.role];
