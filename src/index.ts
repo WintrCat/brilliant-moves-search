@@ -3,11 +3,11 @@ import { round } from "es-toolkit";
 import { makeFen } from "chessops/fen";
 import { makeSan } from "chessops/san";
 import { beforeMove } from "wintrchess/types";
-import { pieceLabel } from "wintrchess/coach";
 
 import { getBrilliantMoves, getClassifiableMoves } from "./utils";
 import { getDatasetGames } from "./dataset";
 import { brilliancyScore } from "./brilliancy";
+import { makeSquare } from "chessops";
 
 async function main() {
     const prog = createWriteStream("./progress.txt");
@@ -47,13 +47,13 @@ async function main() {
         for (const brilliant of brilliants) {
             const beforePos = beforeMove(brilliant.position, brilliant);
 
-            const hangingLabels = brilliant.hangingPieces
-                .map(piece => pieceLabel(piece));
+            const hangingPieceSquares = brilliant.hangingPieces
+                .map(piece => makeSquare(piece.square));
 
             brilliantFile.write([
                 makeFen(beforePos.toSetup()),
                 makeSan(beforePos, brilliant),
-                hangingLabels.join("#"),
+                hangingPieceSquares.join(" "),
                 brilliancyScore(brilliant)
             ].join(",") + "\n");
         }
