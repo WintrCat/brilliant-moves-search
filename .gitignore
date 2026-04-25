@@ -1,4 +1,4 @@
-*.txt
+/*.txt
 node_modules
 dist
 resources/*.pgn.zst
