@@ -9,7 +9,12 @@ import { brilliancyScore } from "./utils";
 import { getDatasetGames } from "./dataset";
 import { roundRobinExtractor } from "./load-balancer";
 
+// https://database.lichess.org/
+const grandTotalGames = 7_682_162_167;
+
 async function main() {
+    const startTime = Date.now();
+
     const results = createWriteStream("./results.txt");
     const brilliantFile = createWriteStream("./brilliants.csv");
 
@@ -30,13 +35,23 @@ async function main() {
     for await (const game of getDatasetGames()) {
         stats.totalGames++;
 
-        if (stats.totalGames % 10_000 == 0) console.log(
-            `searching game ${stats.totalGames} `
-            + `(${stats.classifiableGames} evaluated,`
-            + ` ${stats.brilliantGames} with brilliants,`
-            + ` ${stats.classifiableMoves} evaluated moves,`
-            + ` ${stats.brilliantMoves} brilliant moves)`
-        );
+        if (stats.totalGames % 10_000 == 0) {
+            const elapsed = Date.now() - startTime;
+            const entireElapsedEst = (elapsed / stats.totalGames)
+                * grandTotalGames;
+
+            const etaHours = (entireElapsedEst - elapsed) / 3_600_000;
+            const etaMinutes = (entireElapsedEst - elapsed) / 60_000;
+
+            console.log(
+                `searching game ${stats.totalGames} `
+                + `(${stats.classifiableGames} evaluated,`
+                + ` ${stats.brilliantGames} with brilliants,`
+                + ` ${stats.classifiableMoves} evaluated moves,`
+                + ` ${stats.brilliantMoves} brilliant moves)`
+                + ` ETA: ${etaHours} hours~ (= ${etaMinutes} minutes)`
+            );
+        }
 
         // get all the groups of moves
         extractor(game).then(moves => {
