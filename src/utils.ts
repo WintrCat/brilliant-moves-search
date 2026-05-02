@@ -1,5 +1,5 @@
-import { Chess, parseUci, NormalMove, SquareSet } from "chessops";
-import { sumBy, round } from "es-toolkit";
+import { Chess, parseUci, NormalMove, SquareSet, Role } from "chessops";
+import { sumBy, round, uniqBy } from "es-toolkit";
 import { contextualizeMove } from "wintrchess/types";
 import { isHanging, PIECE_VALUES, withMove } from "wintrchess/utils";
 import { EngineLine, Evaluation } from "wintrchess/engine";
@@ -39,7 +39,13 @@ export function mockEngineLine(evaluation: Evaluation): EngineLine {
 export function brilliancyScore(move: BrilliantMove) {
     return sumBy(move.hangingPieces, piece => {
         const position = withMove(move.lastPosition, move);
-        const attackerMoves = piece.exchange.initialAttackerMoves;
+        const attackerMoves = uniqBy(
+            piece.exchange.initialAttackerMoves,
+            move => move.from
+        ).map(move => ({
+            ...move,
+            promotion: move.promotion ? ("queen" as Role) : undefined
+        }));
 
         // pieces that can take with an actual material gain
         const threatenerMoves = attackerMoves.filter(attacker => (
