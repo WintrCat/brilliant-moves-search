@@ -1,10 +1,13 @@
 import { Chess, parseUci, NormalMove, SquareSet, Role } from "chessops";
 import { sumBy, round, uniqBy } from "es-toolkit";
 import { contextualizeMove } from "wintrchess/types";
-import { isHanging, PIECE_VALUES, withMove } from "wintrchess/utils";
+import {
+    HangingPiece,
+    isHanging,
+    PIECE_VALUES,
+    withMove
+} from "wintrchess/utils";
 import { EngineLine, Evaluation } from "wintrchess/engine";
-
-import { BrilliantMove } from "./types";
 
 export function parseEvalComment(comments: string[]): Evaluation | undefined {
     const evaluationParts = comments
@@ -36,9 +39,13 @@ export function mockEngineLine(evaluation: Evaluation): EngineLine {
     };
 }
 
-export function brilliancyScore(move: BrilliantMove) {
-    return sumBy(move.hangingPieces, piece => {
-        const position = withMove(move.lastPosition, move);
+export function brilliancyScore(
+    lastPosition: Chess,
+    move: NormalMove,
+    hangingPieces: HangingPiece[]
+) {
+    return sumBy(hangingPieces, piece => {
+        const position = withMove(lastPosition, move);
         const attackerMoves = uniqBy(
             piece.exchange.initialAttackerMoves,
             move => move.from
@@ -50,7 +57,7 @@ export function brilliancyScore(move: BrilliantMove) {
         // pieces that can take with an actual material gain
         const threatenerMoves = attackerMoves.filter(attacker => (
             isHanging(position, piece.square, {
-                move: move,
+                move: contextualizeMove(lastPosition, move),
                 excludedCapturers: depth => depth == 0
                     ? SquareSet.full().xor(SquareSet.fromSquare(attacker.from))
                     : SquareSet.empty()

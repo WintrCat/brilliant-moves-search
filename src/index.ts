@@ -5,9 +5,9 @@ import { makeFen } from "chessops/fen";
 import { makeSan } from "chessops/san";
 import { chessFromFen } from "wintrchess/utils";
 
-import { brilliancyScore } from "./utils";
 import { getDatasetGames } from "./dataset";
 import { roundRobinExtractor } from "./load-balancer";
+import { brilliancyScore } from "./utils";
 
 // https://database.lichess.org/
 const grandTotalGames = 7_682_162_167;
@@ -74,7 +74,11 @@ async function main() {
                     makeSan(lastPosition, brilliant),
                     moves.site,
                     hangingPieceSquares.join(" "),
-                    brilliancyScore({ ...brilliant, lastPosition })
+                    brilliancyScore(
+                        lastPosition,
+                        brilliant,
+                        brilliant.hangingPieces
+                    )
                 ].join(",") + "\n");
             }
         });
@@ -109,5 +113,3 @@ async function main() {
     results.end();
     brilliantFile.end();
 }
-
-main();

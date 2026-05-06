@@ -1,8 +1,8 @@
 import { Chess } from "chessops";
+import { Game, PgnNodeData } from "chessops/pgn";
 import { ContextualMove } from "wintrchess/types";
 import { HangingPiece } from "wintrchess/utils";
 import { Evaluation } from "wintrchess/engine";
-import { Game, PgnNodeData } from "chessops/pgn";
 
 export type SerializedGame = Omit<Game<PgnNodeData>, "moves">
     & { moves: PgnNodeData[] };
