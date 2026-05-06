@@ -113,3 +113,5 @@ async function main() {
     results.end();
     brilliantFile.end();
 }
+
+main();
