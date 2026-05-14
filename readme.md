@@ -1,6 +1,6 @@
 # The most brilliant moves in Chess
 
-From the YouTube video: [The most Brilliant moves in Chess] (https://youtu.be/IGqTGLFjFnk?si=xIKDkloIODD041Ep)
+From the YouTube video: [The most Brilliant moves in Chess](https://youtu.be/IGqTGLFjFnk?si=xIKDkloIODD041Ep)
 
 A program that looks through the entire [Lichess open database](https://database.lichess.org/) and extracts brilliant moves from computer-analysed games using the [WintrChess classifier](https://github.com/WintrCat/wintrchess-lib). Each move is also scored for their "brilliancy" using a made-up metric, ultimately to order the moves by that score.
 
